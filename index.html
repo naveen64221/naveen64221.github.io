@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naveen Banothu · Software & DevOps Engineer</title>
+<meta name="description" content="Naveen Banothu: software and DevOps engineer. Cloud, data and AI projects with tests, CI/CD and live demos.">
+<style>
+:root{--bg:#0c1117;--panel:#131b24;--line:#223040;--text:#e6edf3;--muted:#93a1b0;--accent:#4cc2a8;--accent2:#7aa7ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(12,17,23,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+nav b{font-weight:700;letter-spacing:.2px} nav .links a{color:var(--muted);margin-left:22px;font-size:14px}
+nav .links a:hover{color:var(--text);text-decoration:none}
+header{padding:88px 0 56px}
+.eyebrow{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:0 0 18px;letter-spacing:-.02em}
+.lead{font-size:19px;color:var(--muted);max-width:680px;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--text)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#06231d}
+.btn:hover{text-decoration:none;filter:brightness(1.1)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:44px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{display:block;font-size:26px} .stat span{color:var(--muted);font-size:13px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 8px;letter-spacing:-.01em} .sub{color:var(--muted);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card.feature{grid-column:1/-1}
+.shot{background:#0a0f14;border-bottom:1px solid var(--line);aspect-ratio:16/8;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+h3{margin:0;font-size:20px} .area{font-size:12px;color:var(--accent2);font-weight:600;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.body p{margin:0;color:var(--muted)}
+ul.proof{margin:0;padding-left:18px} ul.proof li{margin:2px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px;background:#1b2632;color:#c3cfdb;border:1px solid var(--line)}
+.links2{display:flex;gap:16px;font-weight:600;font-size:14px}
+.live{display:inline-flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:#2ea043;box-shadow:0 0 0 3px rgba(46,160,67,.25)}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skill{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.skill h4{margin:0 0 6px;font-size:15px} .skill p{margin:0;color:var(--muted);font-size:14px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.how div{border-left:3px solid var(--accent);padding:4px 0 4px 14px}
+.how b{display:block;margin-bottom:4px} .how span{color:var(--muted);font-size:15px}
+footer{padding:48px 0 64px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:820px){.grid,.skills,.how{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}nav .links a:not(:last-child){display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Naveen Banothu</b><div class="links"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#how">How I work</a><a href="https://github.com/naveen64221">GitHub ↗</a></div></div></nav>
+
+<header><div class="wrap">
+  <p class="eyebrow">Software & DevOps Engineer</p>
+  <h1>I build systems end to end,<br>and prove they work.</h1>
+  <p class="lead">Cloud, data and AI projects with real tests, CI/CD, infrastructure as code and live demos, from a serverless monitor running on AWS to a Raft key-value store written from scratch in Go.</p>
+  <div class="cta">
+    <a class="btn primary" href="#projects">See projects</a>
+    <a class="btn" href="https://github.com/naveen64221">GitHub profile ↗</a>
+    <a class="btn" href="https://3bto3t54yquuwzoakounveua5e0rhcnx.lambda-url.us-east-1.on.aws/">Live status page ↗</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>7</b><span>projects, each with tests and CI</span></div>
+    <div class="stat"><b>94%</b><span>AI agent accuracy on an 18-case eval</span></div>
+    <div class="stat"><b>$0</b><span>monthly cost of the live AWS system</span></div>
+    <div class="stat"><b>14m 41s</b><span>measured downtime in a real outage demo</span></div>
+  </div>
+</div></header>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="sub">Every project has a README with real results, screenshots and the bugs I hit along the way.</p>
+  <div class="grid">
+
+    <article class="card feature">
+      <div class="shot"><img src="https://raw.githubusercontent.com/naveen64221/cloudpulse/main/docs/images/status-page.png" alt="CloudPulse status page showing all systems operational" loading="lazy" onerror="this.parentNode.remove()"></div>
+      <div class="body">
+        <div class="top"><h3>CloudPulse</h3><span class="area">Cloud · SRE</span></div>
+        <p>Serverless uptime monitor on AWS. Checks sites every 5 minutes, stores results, and emails once when a site goes down and once when it recovers.</p>
+        <ul class="proof">
+          <li>Live on AWS for $0 a month, inside the always-free tier</li>
+          <li>Real outage demo: DOWN alert, fix, RECOVERED email with the downtime (14m 41s)</li>
+          <li>GitHub Actions deploys through OIDC, with no AWS keys stored anywhere</li>
+        </ul>
+        <div class="links2"><a href="https://github.com/naveen64221/cloudpulse">Code ↗</a><a class="live" href="https://3bto3t54yquuwzoakounveua5e0rhcnx.lambda-url.us-east-1.on.aws/"><i class="dot"></i>Live status page ↗</a></div>
+        <div class="tags"><span class="tag">AWS Lambda</span><span class="tag">EventBridge</span><span class="tag">DynamoDB</span><span class="tag">SNS</span><span class="tag">Terraform</span><span class="tag">GitHub OIDC</span><span class="tag">Python</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="https://raw.githubusercontent.com/naveen64221/raftkv/main/docs/images/dashboard.png" alt="RaftKV cluster dashboard" loading="lazy" onerror="this.parentNode.remove()"></div>
+      <div class="body">
+        <div class="top"><h3>RaftKV</h3><span class="area">Distributed systems</span></div>
+        <p>A distributed key-value store on the Raft consensus algorithm, written from scratch in Go using only the standard library.</p>
+        <ul class="proof"><li>Leader election, log replication and a write-ahead log</li><li>Keeps serving when the leader is killed; chaos-tested in CI</li></ul>
+        <div class="links2"><a href="https://github.com/naveen64221/raftkv">Code ↗</a></div>
+        <div class="tags"><span class="tag">Go</span><span class="tag">Raft</span><span class="tag">Docker</span><span class="tag">Chaos testing</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="https://raw.githubusercontent.com/naveen64221/deploypilot/main/docs/images/pr-comment.png" alt="DeployPilot comment on a pull request" loading="lazy" onerror="this.parentNode.remove()"></div>
+      <div class="body">
+        <div class="top"><h3>DeployPilot</h3><span class="area">AI agents</span></div>
+        <p>An AI agent that reads a failed CI run, finds the root cause and comments the fix on the pull request.</p>
+        <ul class="proof"><li>94% accuracy on an 18-case eval set, 75% on held-out cases</li><li>Redacts secrets from logs before anything reaches the model</li></ul>
+        <div class="links2"><a href="https://github.com/naveen64221/deploypilot">Code ↗</a></div>
+        <div class="tags"><span class="tag">Claude tool use</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">GitHub Actions</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="https://raw.githubusercontent.com/naveen64221/streamlake/main/docs/images/dashboard.png" alt="StreamLake analytics dashboard" loading="lazy" onerror="this.parentNode.remove()"></div>
+      <div class="body">
+        <div class="top"><h3>StreamLake</h3><span class="area">Data engineering</span></div>
+        <p>A streaming data pipeline for an online shop: Kafka into a bronze/silver/gold lake, out as tested tables and a live dashboard.</p>
+        <ul class="proof"><li>Revenue reconciled to the cent despite duplicates and broken events</li><li>22 data tests; Airflow runs the pipeline every 5 minutes</li></ul>
+        <div class="links2"><a href="https://github.com/naveen64221/streamlake">Code ↗</a></div>
+        <div class="tags"><span class="tag">Kafka</span><span class="tag">Spark</span><span class="tag">dbt</span><span class="tag">Airflow</span><span class="tag">DuckDB</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="body">
+        <div class="top"><h3>LaunchPad</h3><span class="area">DevOps · Platform</span></div>
+        <p>A production-style Kubernetes platform: deploy, observe and protect an app the way real platform teams do.</p>
+        <ul class="proof"><li>GitOps with Argo CD, SLO dashboards in Prometheus and Grafana</li><li>Kyverno policies, Terraform for AWS, security scans and a chaos test</li></ul>
+        <div class="links2"><a href="https://github.com/naveen64221/launchpad">Code ↗</a></div>
+        <div class="tags"><span class="tag">Kubernetes</span><span class="tag">Helm</span><span class="tag">Argo CD</span><span class="tag">Prometheus</span><span class="tag">Terraform</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="body">
+        <div class="top"><h3>FlashCart</h3><span class="area">Backend</span></div>
+        <p>A flash-sale order system built so that it never sells more items than it has, even under a rush of orders.</p>
+        <ul class="proof"><li>Java Spring Boot back end with Redis, Kafka and PostgreSQL</li><li>Python data pipeline and a React front end</li></ul>
+        <div class="links2"><a href="https://github.com/naveen64221/flashcart">Code ↗</a></div>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Redis</span><span class="tag">Kafka</span><span class="tag">PostgreSQL</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="body">
+        <div class="top"><h3>DocuMind</h3><span class="area">AI · RAG</span></div>
+        <p>Ask questions about your own documents and get answers that cite their sources.</p>
+        <ul class="proof"><li>Retrieval-augmented generation with a vector database</li><li>FastAPI back end and React front end</li></ul>
+        <div class="links2"><a href="https://github.com/naveen64221/documind">Code ↗</a></div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">ChromaDB</span><span class="tag">Claude</span><span class="tag">React</span></div>
+      </div>
+    </article>
+
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="sub">Used in the projects above, not just listed.</p>
+  <div class="skills">
+    <div class="skill"><h4>Cloud & infrastructure</h4><p>AWS (Lambda, DynamoDB, SNS, EventBridge, IAM), Terraform, Kubernetes, Helm, Argo CD, Docker</p></div>
+    <div class="skill"><h4>CI/CD & reliability</h4><p>GitHub Actions, OIDC, Prometheus, Grafana, SLOs, alerting, chaos testing</p></div>
+    <div class="skill"><h4>Data</h4><p>Kafka, Spark, dbt, Airflow, DuckDB, PostgreSQL, Redis</p></div>
+    <div class="skill"><h4>Languages</h4><p>Python, Java, Go, SQL, TypeScript</p></div>
+    <div class="skill"><h4>AI</h4><p>LLM agents with tool use, RAG, evaluation sets, prompt safety</p></div>
+    <div class="skill"><h4>Security</h4><p>Least-privilege IAM, keyless CI credentials, secret redaction, image scanning</p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How I work</h2>
+  <p class="sub">Three habits that run through every project.</p>
+  <div class="how">
+    <div><b>Prove it with numbers</b><span>Eval scores, reconciled totals and measured downtime, with the honest limits written down too.</span></div>
+    <div><b>Automate the boring parts</b><span>Tests and checks run on every push, and infrastructure is code, so a rebuild is one command.</span></div>
+    <div><b>Break it on purpose</b><span>Kill the leader, crash the pod, take the site down, then show the system recovers.</span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Naveen Banothu</span><span><a href="https://github.com/naveen64221">github.com/naveen64221</a></span></div></footer>
+</body>
+</html>
