@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naveen Banothu · Software & DevOps Engineer</title>
+<meta name="description" content="Naveen Banothu, Software & DevOps Engineer. Cloud, platform, data, distributed systems and AI projects with tests, CI/CD and live demos.">
+<meta property="og:title" content="Naveen Banothu · Software & DevOps Engineer">
+<meta property="og:description" content="Seven projects with tests, CI/CD and live demos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-size='28' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3ENB%3C/text%3E%3C/svg%3E">
+<script>
+(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}
+if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+document.documentElement.dataset.theme=t})();
+</script>
+<style>
+:root{--bg:#ffffff;--bg2:#f5f7fb;--card:#ffffff;--line:#e4e8f0;--text:#0f172a;--muted:#5b6578;--accent:#2563eb;--accent2:#7c3aed;--chip:#eef3ff;--chipt:#1d4ed8;--shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);--blob1:rgba(37,99,235,.18);--blob2:rgba(124,58,237,.14);--blob3:rgba(14,165,233,.14)}
+[data-theme=dark]{--bg:#0a0e17;--bg2:#0f1522;--card:#111827;--line:#1f2937;--text:#e5ecf6;--muted:#94a3b8;--accent:#60a5fa;--accent2:#a78bfa;--chip:#17223a;--chipt:#93c5fd;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);--blob1:rgba(96,165,250,.16);--blob2:rgba(167,139,250,.13);--blob3:rgba(34,211,238,.10)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.brand{font-weight:800;color:var(--text);letter-spacing:-.02em;font-size:17px} .brand span{color:var(--accent)} .brand:hover{text-decoration:none}
+.menu{display:flex;align-items:center;gap:26px}
+.menu a{color:var(--muted);font-size:15px;font-weight:500} .menu a:hover,.menu a.on{color:var(--text);text-decoration:none}
+.toggle{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;display:grid;place-items:center}
+.toggle svg{width:18px;height:18px}
+.sun{display:none}[data-theme=dark] .sun{display:block}[data-theme=dark] .moon{display:none}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:110px 0 90px;border-bottom:1px solid var(--line)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);animation:float 18s ease-in-out infinite;pointer-events:none}
+.b1{width:520px;height:520px;background:var(--blob1);top:-160px;left:-120px}
+.b2{width:460px;height:460px;background:var(--blob2);top:40px;right:-140px;animation-delay:-6s}
+.b3{width:380px;height:380px;background:var(--blob3);bottom:-200px;left:35%;animation-delay:-12s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.08)}66%{transform:translate(-30px,25px) scale(.95)}}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 30% 40%,#000 20%,transparent 70%);opacity:.55;pointer-events:none}
+.hero .wrap{position:relative}
+#net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(500px circle at var(--mx,70%) var(--my,30%),color-mix(in srgb,var(--accent) 14%,transparent),transparent 60%);transition:background .1s}
+.hgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
+.hero h1{font-size:clamp(44px,6.4vw,76px)!important}
+.term{background:#0b1020;color:#cbd5e1;border-radius:16px;border:1px solid rgba(148,163,184,.25);box-shadow:0 30px 60px -20px rgba(37,99,235,.35),0 0 0 1px rgba(255,255,255,.03) inset;overflow:hidden;font:13.5px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+.tbar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#111a2e;border-bottom:1px solid rgba(148,163,184,.15)}
+.tbar i{width:11px;height:11px;border-radius:50%;display:block}.tbar i:nth-child(1){background:#ff5f57}.tbar i:nth-child(2){background:#febc2e}.tbar i:nth-child(3){background:#28c840}
+.tbar span{margin-left:10px;color:#64748b;font-size:12.5px}
+.tbody{padding:16px 18px;height:300px;overflow:hidden;white-space:pre-wrap;word-break:break-word}
+.tbody .pr{color:#60a5fa}.tbody .ok{color:#4ade80}.tbody .dim{color:#64748b}.tbody .hl{color:#c4b5fd}
+.tcur{display:inline-block;width:8px;height:15px;background:#60a5fa;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.tnote{font-size:12px;color:var(--muted);margin:10px 4px 0;text-align:right}
+@media (max-width:900px){.hgrid{grid-template-columns:1fr}.tbody{height:250px;font-size:12.5px}}
+.hello{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--muted);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;margin-bottom:26px}
+.pulse{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.hero h1{font-size:clamp(48px,9vw,96px);line-height:.98;letter-spacing:-.045em;margin:0 0 20px;font-weight:800}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.typing{font-size:clamp(22px,3.4vw,34px);font-weight:600;color:var(--muted);min-height:1.4em;margin:0 0 18px}
+.typing b{color:var(--text);font-weight:700}
+.cursor{display:inline-block;width:3px;height:1em;background:var(--accent);margin-left:3px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.float{animation:floatin 1s ease-out 1.6s both}
+@keyframes floatin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.sub{min-height:3.4em;}
+.c2{width:2px;opacity:0;margin-left:2px}
+.c2.on{opacity:1}
+.sub{font-size:19px;color:var(--muted);max-width:640px;margin:0 0 32px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--text);background:var(--card);transition:transform .15s,box-shadow .15s}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme=dark] .btn.p{color:#061226}
+.btn:hover{text-decoration:none;transform:translateY(-2px);box-shadow:var(--shadow)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:28px;letter-spacing:-.02em} .stat span{color:var(--muted);font-size:13.5px}
+/* sections */
+section.s{padding:84px 0;scroll-margin-top:64px}
+section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h2.big{font-size:clamp(30px,4.4vw,42px);letter-spacing:-.03em;line-height:1.1;margin:0 0 12px}
+.lead{font-size:18px;color:var(--muted);max-width:680px;margin:0 0 36px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;color:var(--text);box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent);text-decoration:none}
+.card.wide{grid-column:1/-1}
+.thumb{aspect-ratio:16/8.5;overflow:hidden;border-bottom:1px solid var(--line);background:linear-gradient(135deg,var(--chip),var(--bg2));position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s}
+.card:hover .thumb img{transform:scale(1.03)}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:28px;gap:14px}
+.ph .nm{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.ph .fl{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;font-weight:600}
+.ph .fl span{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:4px 9px;color:var(--muted)}
+.cbody{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ctop{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.cbody h3{margin:0;font-size:21px;letter-spacing:-.01em}
+.area{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);white-space:nowrap}
+.cbody p{margin:0;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.chip{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--chipt);font-weight:600}
+.more{font-weight:700;color:var(--accent);font-size:14px;margin-top:6px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#16a34a;background:rgba(34,197,94,.12);border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:3px}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;margin-bottom:14px}
+.ico svg{width:22px;height:22px}
+.sk h3{margin:0 0 10px;font-size:17px}
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.how .num{font-size:13px;font-weight:800;color:var(--accent)} .how b{display:block;font-size:18px;margin:6px 0} .how span{color:var(--muted)}
+/* contact */
+.cta{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-radius:22px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{margin:0 0 8px;font-size:32px;letter-spacing:-.02em} .cta p{margin:0;opacity:.9;max-width:560px}
+.cta .btn{background:#fff;color:#0f172a;border-color:#fff}
+/* project page */
+.pp{padding:56px 0 80px}
+.back{font-weight:600;font-size:15px}
+.pp h1{font-size:clamp(38px,6vw,60px);letter-spacing:-.04em;line-height:1.05;margin:14px 0 10px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0 8px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px;font-weight:600;font-size:14px}
+.flow span{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 13px} .flow i{font-style:normal;color:var(--accent)}
+.pp h2{font-size:24px;letter-spacing:-.02em;margin:50px 0 12px}
+.pp ul{padding-left:20px} .pp li{margin:7px 0}
+.dec{border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:0 0 18px} .dec b{display:block} .dec span{color:var(--muted)}
+figure{margin:16px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+figure img{width:100%;display:block} figcaption{padding:10px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);background:var(--card)}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.pn{display:flex;justify-content:space-between;margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font-weight:700}
+/* project list */
+.plist{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-top:8px}
+.prow{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:20px;padding:26px 8px;border-bottom:1px solid var(--line);color:var(--text);transition:background .2s,padding .2s}
+.prow:hover{text-decoration:none;background:var(--bg2);padding-left:18px}
+.prow .no{font-size:14px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.prow h3{margin:0;font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;line-height:1.2}
+.prow p{margin:4px 0 0;color:var(--muted)}
+.prow .meta{display:flex;align-items:center;gap:16px}
+.prow .go{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:18px;color:var(--accent);transition:background .2s,color .2s,transform .2s}
+.prow:hover .go{background:var(--accent);color:#fff;transform:translateX(4px)}
+/* tabs + readme */
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:36px 0 8px}
+.tab{background:none;border:0;border-bottom:2px solid transparent;padding:12px 16px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer;margin-bottom:-1px}
+.tab.on{color:var(--text);border-bottom-color:var(--accent)}
+.md{border:1px solid var(--line);border-radius:16px;padding:8px 32px 28px;background:var(--card);margin-top:24px;overflow-wrap:anywhere}
+.md h1{font-size:32px;margin:24px 0 8px;letter-spacing:-.02em} .md h2{font-size:23px;margin:36px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)} .md h3{font-size:18px;margin:26px 0 8px}
+.md img{max-width:100%;border-radius:10px;border:1px solid var(--line)}
+.md code{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.88em}
+.md pre{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:14px;line-height:1.55}
+.md pre code{background:none;border:0;padding:0}
+.md table{border-collapse:collapse;width:100%;display:block;overflow:auto;font-size:14.5px} .md th,.md td{border:1px solid var(--line);padding:8px 12px;text-align:left} .md th{background:var(--bg2)}
+.md blockquote{margin:16px 0;padding:4px 16px;border-left:3px solid var(--accent);color:var(--muted)}
+.md .mermaid{text-align:center;margin:16px 0;overflow:auto}
+.md .loading{color:var(--muted);padding:24px 0}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+@media (max-width:820px){.prow{grid-template-columns:36px 1fr auto;gap:12px}.prow .area{display:none}.md{padding:4px 18px 20px}.cards,.skills,.how,.facts,.shots{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.menu{gap:14px}.menu a{font-size:14px}.cta{padding:32px}.hide-sm{display:none}}
+@media (prefers-reduced-motion:reduce){.blob,.pulse,.cursor,.float,.tcur{animation:none}.reveal{opacity:1;transform:none}*{transition:none!important}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js" defer></script>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#/">Naveen<span>.</span></a>
+  <div class="menu">
+    <a href="#/projects" data-k="projects">Projects</a><a href="#/skills" data-k="skills">Skills</a><a href="#/about" data-k="about">About</a>
+    <button class="toggle" id="toggle" aria-label="Switch light or dark mode">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</div></nav>
+<main id="app"></main>
+<footer><div class="wrap"><span>© 2026 Naveen Banothu</span><a href="https://github.com/naveen64221">github.com/naveen64221</a></div></footer>
+<script>
+const P = [{"slug": "cloudpulse", "name": "CloudPulse", "area": "Cloud · SRE", "tagline": "Serverless uptime monitoring on AWS, live for $0 a month.", "tags": ["AWS Lambda", "EventBridge", "DynamoDB", "SNS", "Terraform", "GitHub OIDC", "Python"], "live": "https://3bto3t54yquuwzoakounveua5e0rhcnx.lambda-url.us-east-1.on.aws/", "facts": [["$0", "monthly cost, inside the always-free tier"], ["14m 41s", "measured downtime in a real outage demo"], ["33", "tests: alert logic, real HTTP probes, fake AWS"]], "problem": "If a website goes down at 2 AM, the owner usually finds out from angry users hours later. I wanted a monitor that notices within minutes, alerts once instead of spamming, and shows uptime publicly, without paying for servers.", "built": ["A scheduled Lambda checks every site in parallel every 5 minutes (status code, timeout and an optional keyword).", "Results go to DynamoDB; old checks expire on their own with TTL.", "An alert state machine sends one DOWN email after 2 failures in a row and one RECOVERED email with the exact downtime.", "A second Lambda serves a public status page and a JSON API through a Function URL, with no API Gateway.", "Terraform builds everything; GitHub Actions deploys new code through OIDC with no stored AWS keys."], "flow": ["EventBridge", "Lambda checker", "DynamoDB", "SNS email", "Status page"], "decisions": [["Provisioned DynamoDB, not on-demand", "The free tier covers provisioned capacity; on-demand requests are billed. 10 read + 5 write units is plenty."], ["Alert after 2 failures, once per incident", "One failed check is usually a network blip. A unit test makes sure a flapping site sends no email."], ["CI only updates code, never runs Terraform", "So the deploy role needs no state and almost no permissions: it can update two functions and nothing else."]], "results": ["Live demo: a site went down (HTTP 404), the DOWN email arrived, I fixed it, and the RECOVERED email reported 14m 41s of downtime.", "First keyless deploy failed: GitHub changed its OIDC token format for new repos. I traced it and trusted only the new ID-based identity, which is stronger."], "shots": [["cloudpulse", "docs/images/status-page.png", "The live status page"], ["cloudpulse", "docs/images/email-down.png", "DOWN alert after 2 failed checks"], ["cloudpulse", "docs/images/email-recovered.png", "RECOVERED alert with the measured downtime"]], "nexts": ["Probe from 2–3 regions and alert only when they agree.", "Cache the status page behind CloudFront for heavy traffic."]}, {"slug": "raftkv", "name": "RaftKV", "area": "Distributed systems", "tagline": "A distributed key-value store on Raft consensus, written from scratch in Go.", "tags": ["Go", "Raft", "Docker", "Chaos testing", "GitHub Actions"], "facts": [["3", "node cluster that survives losing its leader"], ["0", "third-party libraries (Go standard library only)"], ["CI", "unit, chaos and Docker cluster jobs on every push"]], "problem": "Databases like etcd keep data correct across machines using consensus. I wanted to understand it properly, so I built the Raft algorithm myself instead of using a library.", "built": ["Leader election with randomized timeouts, and a no-op entry when a new leader takes over.", "Log replication with conflict hints, and the rule that a leader only commits entries from its own term.", "A write-ahead log on disk with atomic state writes and recovery from a half-written last record.", "Linearizable reads that go through the log, and followers that forward requests to the leader.", "A live dashboard, a 3-node Docker cluster and a chaos script that kills nodes on purpose."], "flow": ["Client", "Any node", "Leader", "Replicate log", "Majority commit", "Apply + WAL"], "decisions": [["Standard library only", "Every piece of the protocol is visible in the code: networking, persistence and timers."], ["Reads go through the log", "Slower than local reads, but a client can never see stale data from an old leader."], ["Test with a fake network", "An in-memory network that can drop messages and split the cluster makes partition bugs reproducible."]], "results": ["Killing the leader on the dashboard triggers a new election; a follower wins and the data is still there.", "A Windows-only bug (renaming over an open file) taught me to close files explicitly before replacing them."], "shots": [["raftkv", "docs/images/dashboard.png", "Cluster dashboard: leader and followers"], ["raftkv", "docs/images/dashboard-leader-killed.png", "After killing the leader: a new one is elected"]], "nexts": ["Snapshots and log compaction.", "Membership changes (adding and removing nodes)."]}, {"slug": "deploypilot", "name": "DeployPilot", "area": "AI agents", "tagline": "An AI agent that diagnoses failed CI runs and comments the fix on the pull request.", "tags": ["Claude tool use", "Python", "FastAPI", "GitHub Actions", "Evals"], "facts": [["94%", "accuracy on an 18-case eval set"], ["75%", "on held-out cases it was never tuned on"], ["0", "secret leaks: logs are redacted first"]], "problem": "When CI fails, engineers scroll through thousands of log lines to find one real error. I wanted an agent that does the digging and posts a short diagnosis where the developer already is: the pull request.", "built": ["An agent loop where Claude calls tools to read log excerpts, search the log and open source files, then submits a structured diagnosis.", "Secret redaction on every log before it reaches the model.", "A rule-based fallback when the model is unavailable.", "A GitHub Action that runs when a workflow fails and comments on the PR, plus a small web UI and a signed webhook."], "flow": ["Failed CI run", "Redact secrets", "Claude + tools", "Diagnosis", "PR comment"], "decisions": [["Measure it with an eval set", "18 labelled failures, 4 held out. Numbers instead of 'it seems to work'."], ["Don't change labels to raise the score", "The held-out score (75%) is reported as is, next to the overall 94%."], ["Narrow the tools on the last step", "Instead of forcing a tool, the final step only offers the 'submit diagnosis' tool."]], "results": ["Claude: 94% (17 of 18) overall, 75% held-out, 100% specificity. The rule-based baseline: 78% overall, 0% held-out.", "Live demo: a broken pull request gets an automatic comment with the root cause and the fix."], "shots": [["deploypilot", "docs/images/pr-comment.png", "DeployPilot's comment on a failing pull request"], ["deploypilot", "docs/images/web-ui.png", "Web UI: paste a CI log, get a diagnosis"]], "nexts": ["A larger, more varied eval set.", "Suggest a patch as a pull request, not only a comment."]}, {"slug": "streamlake", "name": "StreamLake", "area": "Data engineering", "tagline": "A streaming data pipeline whose revenue matches the source to the cent.", "tags": ["Kafka", "Spark", "dbt", "Airflow", "DuckDB", "Streamlit"], "facts": [["20,000", "events per test run, with duplicates and broken records"], ["22", "data tests, including reconciliation"], ["$0.00", "difference between pipeline revenue and the source"]], "problem": "Real event streams contain duplicates, late events and broken records. Dashboards built on them quietly report wrong numbers. I wanted a pipeline that proves its numbers are right.", "built": ["A generator streams shop events into Kafka and keeps the ground truth for checking.", "An ingester writes a bronze layer and only commits Kafka offsets after the file is safely written.", "Spark types, dedupes and sessionizes events into a silver layer; a quality gate stops bad runs.", "dbt builds gold tables with 22 tests; Airflow runs it all every 5 minutes; Streamlit shows the dashboard."], "flow": ["Kafka", "Bronze", "Spark silver", "Quality gate", "dbt gold", "Dashboard"], "decisions": [["At-least-once ingestion + dedupe later", "Commit offsets after the write, then remove duplicates by event ID in Spark."], ["Reconcile against the source", "A test compares gold revenue with the generator's ground truth, to the cent."], ["Quarantine, don't drop", "Broken records are kept with a reason, so they can be counted and explained."]], "results": ["20,000 events → 196 duplicates removed, 70 quarantined, 33 rejected → 1,032 orders, $130,095.91, MATCH.", "A live demo showed 98.7% conversion: a bug in my test data (too few shoppers merged sessions). Fixed, it dropped to a realistic 16.5%."], "shots": [["streamlake", "docs/images/dashboard.png", "Live shop dashboard"], ["streamlake", "docs/images/airflow.png", "Airflow running the pipeline every 5 minutes"]], "nexts": ["Incremental silver builds instead of full rebuilds.", "Late-event handling with watermarks."]}, {"slug": "launchpad", "name": "LaunchPad", "area": "DevOps · Platform", "tagline": "A production-style Kubernetes platform: deploy, observe and protect an app.", "tags": ["Kubernetes", "Helm", "Argo CD", "Prometheus", "Grafana", "Kyverno", "Terraform"], "facts": [["GitOps", "Argo CD deploys whatever is in Git"], ["SLOs", "availability tracked in Prometheus and Grafana"], ["Chaos", "a test kills pods and checks recovery"]], "problem": "Running an app in production is more than 'kubectl apply'. I wanted the platform pieces real teams use around an app: GitOps, monitoring with SLOs, policies and security checks.", "built": ["Helm charts deployed by Argo CD from Git.", "Prometheus scrapes the app; alert rules and a Grafana dashboard track availability against an SLO.", "Kyverno policies reject unsafe workloads.", "Trivy and Gitleaks scan images and code in CI; Terraform describes the AWS setup.", "A chaos test deletes pods and verifies the service stays available."], "flow": ["git push", "CI scans", "Argo CD", "Kubernetes", "Prometheus", "Grafana SLOs"], "decisions": [["GitOps over manual deploys", "Git is the single source of truth, so every change is reviewed and reversible."], ["Policies as code", "Unsafe settings are blocked automatically instead of found in review."], ["Alerts that handle 'no data'", "An availability query fixed with 'or vector(0)' so a quiet service doesn't show as missing."]], "results": ["The SLO dashboard shows availability during normal traffic and during the chaos test.", "It runs FlashCart, my flash-sale app, as the workload."], "shots": [], "nexts": ["Progressive delivery (canary releases).", "Cost dashboards per namespace."]}, {"slug": "flashcart", "name": "FlashCart", "area": "Backend", "tagline": "A flash-sale order system that never sells more than it has.", "tags": ["Java", "Spring Boot", "Redis", "Kafka", "PostgreSQL", "React"], "facts": [["0", "oversold items, the core promise"], ["Java", "Spring Boot back end"], ["Kafka", "orders as a stream of events"]], "problem": "In a flash sale, thousands of people click 'buy' at the same second. A naive system sells the last item twice. I built one that stays correct under that rush.", "built": ["A Java Spring Boot back end with Redis, Kafka and PostgreSQL.", "A Python data pipeline and a React front end.", "Deployed on my LaunchPad Kubernetes platform."], "flow": ["React", "Spring Boot", "Redis stock", "Kafka", "PostgreSQL"], "decisions": [["Fast checks in memory, records in a database", "Redis answers 'is there stock?' quickly; PostgreSQL keeps the durable record."], ["Events between services", "Kafka decouples taking an order from processing it."]], "results": ["Used as the real workload for the LaunchPad platform's monitoring and chaos tests."], "shots": [], "nexts": ["Load tests with published numbers.", "Payment step with idempotency keys."]}, {"slug": "documind", "name": "DocuMind", "area": "AI · RAG", "tagline": "Ask questions about your documents and get answers that cite their sources.", "tags": ["Python", "FastAPI", "ChromaDB", "Claude", "React"], "facts": [["RAG", "retrieval-augmented generation"], ["Cited", "every answer points to its sources"], ["Full-stack", "FastAPI + React"]], "problem": "Language models answer confidently even when they don't know. For your own documents, you want answers grounded in the text, with sources you can check.", "built": ["Documents are split into chunks, embedded and stored in ChromaDB.", "A question retrieves the most relevant chunks, and Claude answers using only them, with citations.", "A FastAPI back end and a React front end."], "flow": ["Upload docs", "Chunk + embed", "ChromaDB", "Retrieve", "Claude answer + citations"], "decisions": [["Answer only from retrieved text", "Grounding plus citations makes answers checkable."], ["A vector database", "Similar meaning, not just matching words, finds the right passages."]], "results": ["My first AI project; DeployPilot later took the agent and evaluation ideas further."], "shots": [], "nexts": ["An evaluation set for answer quality, like DeployPilot's."]}];
+const GH="https://github.com/naveen64221", RAW="https://raw.githubusercontent.com/naveen64221", STATUS="https://3bto3t54yquuwzoakounveua5e0rhcnx.lambda-url.us-east-1.on.aws/";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const I={
+ cloud:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H8a5 5 0 1 1 1.1-9.9A6 6 0 0 1 20 11a4 4 0 0 1-2.5 8z"/></svg>',
+ gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+ db:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>',
+ code:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>',
+ spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>'
+};
+const SKILLS=[
+ ["cloud","Cloud & infrastructure",["AWS Lambda","DynamoDB","SNS","EventBridge","IAM","Terraform","Docker"]],
+ ["gear","Kubernetes & CI/CD",["Kubernetes","Helm","Argo CD","GitHub Actions","OIDC","Kyverno"]],
+ ["shield","Reliability & security",["Prometheus","Grafana","SLOs","Alerting","Chaos testing","Trivy"]],
+ ["db","Data engineering",["Kafka","Spark","dbt","Airflow","DuckDB","PostgreSQL","Redis"]],
+ ["code","Languages & backend",["Python","Java","Go","SQL","TypeScript","FastAPI","Spring Boot"]],
+ ["spark","AI engineering",["LLM agents","Tool use","RAG","Evaluation sets","Claude API"]]
+];
+const chips=a=>a.map(t=>`<span class="chip">${esc(t)}</span>`).join("");
+
+function card(p,wide){
+  const shot=p.shots[0];
+  const thumb=shot
+    ? `<img src="${RAW}/${shot[0]}/main/${shot[1]}" alt="${esc(p.name)} screenshot" loading="lazy" onerror="this.replaceWith(ph(${P.indexOf(p)}))">`
+    : placeholder(p);
+  const live=p.live?'<span class="live">● LIVE</span>':'';
+  return `<a class="card reveal${wide?' wide':''}" href="#/${p.slug}">
+    <div class="thumb">${thumb}</div>
+    <div class="cbody"><div class="ctop"><h3>${esc(p.name)}${live}</h3><span class="area">${esc(p.area)}</span></div>
+    <p>${esc(p.tagline)}</p><div class="chips">${chips(p.tags.slice(0,5))}</div><span class="more">View project →</span></div></a>`;
+}
+function placeholder(p){return `<div class="ph"><div class="nm grad">${esc(p.name)}</div><div class="fl">${p.flow.map(s=>`<span>${esc(s)}</span>`).join("")}</div></div>`}
+function ph(i){const d=document.createElement("div");d.innerHTML=placeholder(P[i]);return d.firstChild}
+
+function home(){
+  const stats=[["7","projects with tests and CI"],["94%","AI agent eval accuracy"],["$0","monthly cost of the live AWS system"],["14m 41s","measured downtime in a real outage demo"]]
+    .map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+  return `
+  <section class="hero" id="hero"><canvas id="net"></canvas><div class="spot"></div><div class="blob b1"></div><div class="blob b2"></div>
+   <div class="wrap">
+    <div class="hgrid"><div>
+    <h1>Hi, I'm <span class="grad">Naveen Banothu</span></h1>
+    <p class="typing"><span id="type0"></span><b id="type"></b><span class="cursor"></span></p>
+    <p class="sub"><span id="type2"></span><span class="cursor c2"></span></p>
+    <div class="btns"><a class="btn p" href="#/projects">View projects →</a><a class="btn" href="${GH}">GitHub ↗</a></div>
+    </div>
+    <div><div class="term" id="term"><div class="tbar"><i></i><i></i><i></i><span>naveen@dev: ~/projects</span></div><div class="tbody" id="tbody"></div></div>
+    <p class="tnote">Example run of commands from my projects</p></div>
+    </div>
+    <div class="stats">${stats}</div>
+   </div></section>
+  <section class="s" id="projects"><div class="wrap">
+    <p class="eyebrow">Projects</p><h2 class="big">Things I've built</h2>
+    <p class="lead">Seven projects across cloud, platform, data, distributed systems and AI. Click a project to see its details and README.</p>
+    <div class="cards">${P.map((p,i)=>card(p,i===0)).join("")}</div>
+  </div></section>
+  <section class="s alt" id="skills"><div class="wrap">
+    <p class="eyebrow">Skills</p><h2 class="big">What I work with</h2>
+    <p class="lead">Every skill here is used in at least one of my projects.</p>
+    <div class="skills">${SKILLS.map(([ic,t,a])=>`<div class="sk reveal"><div class="ico">${I[ic]}</div><h3>${t}</h3><div class="chips">${chips(a)}</div></div>`).join("")}</div>
+  </div></section>
+  <section class="s" id="about"><div class="wrap">
+    <p class="eyebrow">About</p><h2 class="big">About me</h2>
+    <p class="lead">I'm a software and DevOps engineer. I build systems end to end, from the code to the tests, the pipeline, the infrastructure and a live demo, and then prove they work with real numbers.</p>
+    <div class="how" style="margin-top:28px">
+     <div class="reveal"><span class="num">01</span><b>Prove it with numbers</b><span>Eval scores, reconciled totals and measured downtime, with honest limits written down too.</span></div>
+     <div class="reveal"><span class="num">02</span><b>Automate the boring parts</b><span>Tests run on every push and infrastructure is code, so a rebuild is one command.</span></div>
+     <div class="reveal"><span class="num">03</span><b>Break it on purpose</b><span>Kill the leader, delete the pod, take the site down, then show the system recovers.</span></div>
+    </div>
+    <div style="margin-top:40px">${ctaBox()}</div>
+  </div></section>`;
+}
+function ctaBox(){return `<div class="cta"><div><h2>Let's build something reliable.</h2><p>I'm open to software engineering, DevOps, SRE, platform and cloud roles. Every project is open source, with its tests and history.</p></div><div class="btns"><a class="btn" href="${GH}">See my GitHub ↗</a></div></div>`}
+
+function projects(){
+  return `<section class="pp"><div class="wrap">
+   <p class="eyebrow">Projects</p><h1>Things I've built</h1>
+   <p class="lead">Seven projects across cloud, platform, data, distributed systems and AI. Each one has tests, CI and a full write-up. Pick one to read more.</p>
+   ${plist()}
+  </div></section>`;
+}
+function plist(){
+  return `<div class="plist">${P.map((p,i)=>`<a class="prow reveal" href="#/${p.slug}">
+     <span class="no">${String(i+1).padStart(2,"0")}</span>
+     <div><h3>${esc(p.name)}${p.live?'<span class="live">● LIVE</span>':''}</h3><p>${esc(p.tagline)}</p></div>
+     <div class="meta"><span class="area">${esc(p.area)}</span><span class="go" aria-label="Open project">→</span></div></a>`).join("")}</div>`;
+}
+const mdCache={};
+function waitLibs(){return new Promise(r=>{(function c(){window.marked&&window.DOMPurify?r():setTimeout(c,50)})()})}
+async function loadReadme(slug){
+  const box=document.getElementById("readme"); if(!box)return;
+  try{
+    if(!mdCache[slug]){
+      const base=`${RAW}/${slug}/main/`;
+      const res=await fetch(base+"README.md"); if(!res.ok)throw 0;
+      await waitLibs();
+      const html=marked.parse(await res.text());
+      const d=document.createElement("div"); d.innerHTML=DOMPurify.sanitize(html);
+      const abs=u=>/^(https?:|#|mailto:|data:)/.test(u)?u:null;
+      d.querySelectorAll("img").forEach(im=>{const u=im.getAttribute("src")||"";if(!abs(u))im.src=base+u.replace(/^\.?\//,"");im.loading="lazy"});
+      d.querySelectorAll("a").forEach(a=>{const u=a.getAttribute("href")||"";
+        if(u.startsWith("#")){a.removeAttribute("href");return}
+        if(!abs(u))a.href=`${GH}/${slug}/blob/main/${u.replace(/^\.?\//,"")}`;
+        a.target="_blank";a.rel="noopener"});
+      mdCache[slug]=d.innerHTML;
+    }
+    const el=document.getElementById("readme"); if(!el)return;
+    el.innerHTML=mdCache[slug];
+    const mm=el.querySelectorAll("pre code.language-mermaid");
+    if(mm.length){
+      mm.forEach(c=>{const d=document.createElement("div");d.className="mermaid";d.textContent=c.textContent;c.parentNode.replaceWith(d)});
+      if(!window.mermaid){await new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+      mermaid.initialize({startOnLoad:false,theme:document.documentElement.dataset.theme==="dark"?"dark":"default",securityLevel:"strict"});
+      await mermaid.run({nodes:el.querySelectorAll(".mermaid")});
+    }
+  }catch(e){box.innerHTML=`<p class="loading">Couldn't load the README here. <a href="${GH}/${slug}#readme">Read it on GitHub ↗</a></p>`}
+}
+function showTab(t,slug){
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  document.getElementById("ov").hidden=t!=="ov";
+  document.getElementById("rm").hidden=t!=="rm";
+  if(t==="rm")loadReadme(slug);
+}
+function project(p){
+  const i=P.indexOf(p),prev=P[i-1],next=P[i+1];
+  const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join("");
+  const facts=p.facts.map(([v,t])=>`<div class="stat"><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join("");
+  const shots=p.shots.length?`<h2>Screenshots</h2><div class="${p.shots.length>1?'shots':''}">`+p.shots.map(([r,path,cap])=>`<figure><img src="${RAW}/${r}/main/${path}" alt="${esc(cap)}" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>${esc(cap)}</figcaption></figure>`).join("")+`</div>`:"";
+  return `<section class="pp"><div class="wrap" style="max-width:900px">
+   <a class="back" href="#/projects">← All projects</a>
+   <p class="eyebrow" style="margin-top:22px">${esc(p.area)}</p>
+   <h1>${esc(p.name)}</h1><p class="lead" style="margin-bottom:24px">${esc(p.tagline)}</p>
+   <div class="btns">${p.live?`<a class="btn p" href="${p.live}">Live demo ↗</a>`:""}<a class="btn${p.live?'':' p'}" href="${GH}/${p.slug}">Source code ↗</a></div>
+   <div class="facts">${facts}</div>
+   <div class="tabs"><button class="tab on" data-t="ov" onclick="showTab('ov','${p.slug}')">Overview</button><button class="tab" data-t="rm" onclick="showTab('rm','${p.slug}')">README</button></div>
+   <div id="ov">
+   <h2 style="margin-top:28px">The problem</h2><p>${esc(p.problem)}</p>
+   <h2>What I built</h2><ul>${li(p.built)}</ul>
+   <h2>How it works</h2><div class="flow">${p.flow.map(s=>`<span>${esc(s)}</span>`).join(" <i>→</i> ")}</div>
+   <h2>Key decisions</h2>${p.decisions.map(([t,d])=>`<div class="dec"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join("")}
+   <h2>Results</h2><ul>${li(p.results)}</ul>
+   ${shots}
+   <h2>What I'd do next</h2><ul>${li(p.nexts)}</ul>
+   <h2>Built with</h2><div class="chips">${chips(p.tags)}</div>
+   <p style="margin-top:36px"><button class="btn" onclick="showTab('rm','${p.slug}');scrollTo(0,document.querySelector('.tabs').offsetTop-80)">Read the full README →</button></p>
+   </div>
+   <div id="rm" hidden><div class="md"><div id="readme"><p class="loading">Loading README from GitHub…</p></div></div></div>
+   <div class="pn">${prev?`<a href="#/${prev.slug}">← ${esc(prev.name)}</a>`:`<a href="#/projects">← All projects</a>`}${next?`<a href="#/${next.slug}">${esc(next.name)} →</a>`:`<a href="#/projects">All projects →</a>`}</div>
+  </div></section>`;
+}
+function about(){
+  return `<section class="pp"><div class="wrap" style="max-width:900px">
+   <p class="eyebrow">About</p><h1>Hi, I'm Naveen.</h1>
+   <p class="lead">I'm a software and DevOps engineer. I build systems end to end, from the code to the tests, the pipeline, the infrastructure and a live demo, and then prove they work with real numbers.</p>
+   <h2>What I work on</h2>
+   <p>My recent projects cover the whole stack: a serverless monitor running live on AWS, a Kubernetes platform with GitOps and SLOs, a streaming data pipeline that reconciles revenue to the cent, a Raft key-value store written from scratch in Go, and an AI agent that diagnoses failed CI runs.</p>
+   <h2>Looking for</h2>
+   <p>Software engineering, DevOps, SRE, platform and cloud roles.</p>
+   <div style="margin-top:40px">${ctaBox()}</div>
+  </div></section>`;
+}
+let typer;
+function startTyping(){
+  const el=document.getElementById("type"); if(!el)return;
+  const w="Software Engineer"; let c=0; clearTimeout(typer);
+  clearTimeout(typer2);
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=w;document.getElementById("type0").textContent="I'm a ";const t2=document.getElementById("type2");if(t2)t2.textContent=LINES[0];return}
+  const pre="I'm a ",all=pre+w,el0=document.getElementById("type0"); el0.textContent="";el.textContent="";
+  (function tick(){el0.textContent=all.slice(0,Math.min(c,pre.length));el.textContent=c>pre.length?all.slice(pre.length,c):"";
+    if(c<all.length){c++;typer=setTimeout(tick,85)}else{typer=setTimeout(startLines,500)}})();
+}
+const LINES=[
+ "I build reliable, scalable software and the cloud infrastructure that runs it in production.",
+ "I design distributed systems that stay correct when servers fail, including a Raft key-value store written from scratch in Go.",
+ "I automate the path from code to cloud with CI/CD, infrastructure as code and keyless deployments on AWS.",
+ "I build Kubernetes platforms with GitOps, monitoring, SLOs and security checks built in from day one.",
+ "I build AI agents and RAG systems, and measure them with real evaluation sets, not just demos.",
+ "I build real-time data pipelines that are tested, reconciled and accurate to the cent.",
+ "I ship serverless systems that run live on AWS for $0 a month and alert me the moment something breaks.",
+ "I prove my work with numbers: tests on every push, measured downtime and honest results."
+];
+let typer2;
+function fitLines(){const el=document.getElementById("type2");if(!el)return;const p=el.parentNode,keep=el.textContent;p.style.minHeight="0";let m=0;
+  for(const L of LINES){el.textContent=L;m=Math.max(m,p.offsetHeight)}el.textContent=keep;p.style.minHeight=m+"px"}
+addEventListener("resize",()=>{clearTimeout(window.__ft);window.__ft=setTimeout(fitLines,150)});
+function startLines(){
+  const el=document.getElementById("type2"); if(!el)return;
+  const cur=document.querySelector(".typing .cursor"); if(cur)cur.style.display="none";
+  document.querySelector(".c2").classList.add("on");
+
+  let r=0,c=0,del=false; clearTimeout(typer2);
+  (function tick(){ if(!document.body.contains(el))return; const w=LINES[r]; el.textContent=w.slice(0,c);
+    if(!del&&c<w.length){c++;typer2=setTimeout(tick,28)}
+    else if(!del){del=true;typer2=setTimeout(tick,3000)}
+    else if(c>0){c=Math.max(0,c-3);typer2=setTimeout(tick,15)}
+    else{del=false;r=(r+1)%LINES.length;typer2=setTimeout(tick,350)}})();
+}
+const TERM=[
+ ["cd cloudpulse && pytest -q",[["ok","33 passed"]]],
+ ["terraform apply",[["dim","Plan: 20 to add, 0 to change, 0 to destroy."],["ok","Apply complete! Resources: 20 added, 0 changed, 0 destroyed."]]],
+ ["curl -s $STATUS_URL/api/status | jq .summary",[["ok","\"All systems operational\""]]],
+ ["cd ../deploypilot && python -m evals.run",[["dim","running eval set..."],["hl","accuracy: 94%"]]],
+ ["kubectl get pods -n launchpad",[["dim","NAME                READY   STATUS"],["ok","web-7c9d8f6b4-x2kqp  1/1     Running"],["ok","web-7c9d8f6b4-m8tzl  1/1     Running"]]],
+ ["git push origin main",[["dim","CI: lint ✓  tests ✓  build ✓"],["ok","deploy: success"]]]
+];
+let termT;
+function startTerm(){
+  const box=document.getElementById("tbody"); if(!box)return; clearTimeout(termT);
+  const esc2=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  let html="",i=0;
+  const still=()=>document.body.contains(box);
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){box.innerHTML=TERM.slice(0,3).map(([c,o])=>`<span class="pr">$</span> ${esc2(c)}\n`+o.map(([k,t])=>`<span class="${k}">${esc2(t)}</span>\n`).join("")).join("");return}
+  function cmd(){
+    if(!still())return;
+    if(i>=TERM.length){i=0;html="";}
+    const [c,out]=TERM[i]; let n=0;
+    (function type(){ if(!still())return;
+      box.innerHTML=html+`<span class="pr">$</span> ${esc2(c.slice(0,n))}<span class="tcur"></span>`;box.scrollTop=box.scrollHeight;
+      if(n<c.length){n++;termT=setTimeout(type,45)}
+      else{ html+=`<span class="pr">$</span> ${esc2(c)}\n`; let k=0;
+        (function line(){ if(!still())return;
+          if(k<out.length){html+=`<span class="${out[k][0]}">${esc2(out[k][1])}</span>\n`;k++;box.innerHTML=html+`<span class="tcur"></span>`;box.scrollTop=box.scrollHeight;termT=setTimeout(line,380)}
+          else{html+="\n";i++;
+            const lines=html.split("\n").length; if(lines>14){html=html.split("\n").slice(-10).join("\n")}
+            termT=setTimeout(cmd,1300)}})();
+      }})();
+  }
+  termT=setTimeout(cmd,900);
+}
+let netRAF;
+function startNet(){
+  const cv=document.getElementById("net"),hero=document.getElementById("hero"); if(!cv)return;
+  cancelAnimationFrame(netRAF);
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ctx=cv.getContext("2d"),dpr=Math.min(devicePixelRatio||1,2);
+  let W,H,pts=[],mouse={x:-999,y:-999};
+  function size(){const oldW=W;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    if(oldW===W&&pts.length)return;
+    const n=Math.round(Math.min(90,W*H/16000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}
+  size(); window.__netSize=size; if(!window.__netBound){window.__netBound=1;addEventListener("resize",()=>window.__netSize&&window.__netSize())}
+  hero.addEventListener("mousemove",e=>{const r=hero.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;
+    hero.style.setProperty("--mx",mouse.x+"px");hero.style.setProperty("--my",mouse.y+"px");
+});
+  hero.addEventListener("mouseleave",()=>{mouse.x=mouse.y=-999});
+  function draw(){
+    if(!document.body.contains(cv))return;
+    const css=getComputedStyle(document.documentElement),a1=css.getPropertyValue("--accent").trim(),a2=css.getPropertyValue("--accent2").trim();
+    ctx.clearRect(0,0,W,H);
+    for(const p of pts){ if(!reduce){p.x+=p.vx;p.y+=p.vy; if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1;}
+      const dm=Math.hypot(p.x-mouse.x,p.y-mouse.y); if(dm<160&&!reduce){p.x+=(mouse.x-p.x)*.006;p.y+=(mouse.y-p.y)*.006}}
+    for(let i=0;i<pts.length;i++){const p=pts[i];
+      for(let j=i+1;j<pts.length;j++){const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y); if(d<130){ctx.globalAlpha=(1-d/130)*.35;ctx.strokeStyle=a1;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}
+      const dm=Math.hypot(p.x-mouse.x,p.y-mouse.y); if(dm<170){ctx.globalAlpha=(1-dm/170)*.6;ctx.strokeStyle=a2;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke()}
+      ctx.globalAlpha=.75;ctx.fillStyle=i%3?a1:a2;ctx.beginPath();ctx.arc(p.x,p.y,i%5?1.8:2.8,0,7);ctx.fill()}
+    ctx.globalAlpha=1;
+    if(!reduce)netRAF=requestAnimationFrame(draw);
+  }
+  draw();
+}
+function reveal(){if(!("IntersectionObserver" in window)){document.querySelectorAll(".reveal").forEach(e=>e.classList.add("in"));return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el))}
+
+function render(){
+  const key=location.hash.replace(/^#\/?/,"");
+  const p=P.find(x=>x.slug===key), app=document.getElementById("app");
+  let k="", scrollTo=null;
+  if(p){app.innerHTML=project(p);document.title=p.name+" · Naveen Banothu";k="projects"}
+  else{app.innerHTML=home();document.title="Naveen Banothu · Software & DevOps Engineer";
+       if(["projects","skills","about"].includes(key)){k=key;scrollTo=key}}
+  document.querySelectorAll(".menu a").forEach(a=>a.classList.toggle("on",a.dataset.k===k));
+  fitLines(); startTyping(); startNet(); startTerm(); reveal();
+  if(scrollTo){requestAnimationFrame(()=>document.getElementById(scrollTo).scrollIntoView())} else window.scrollTo(0,0);
+}
+document.getElementById("toggle").addEventListener("click",()=>{
+  const t=document.documentElement.dataset.theme==="dark"?"light":"dark";
+  document.documentElement.dataset.theme=t; try{localStorage.setItem("theme",t)}catch(e){}
+});
+window.addEventListener("hashchange",render);
+render();
+</script>
+</body>
+</html>
